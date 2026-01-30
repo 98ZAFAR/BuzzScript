@@ -12,6 +12,8 @@ export enum TokenTypes{
     StringLiteral,
     OpenParen,
     CloseParen,
+    OpenBrace,
+    CloseBrace,
     Comment,
     EOF
 }

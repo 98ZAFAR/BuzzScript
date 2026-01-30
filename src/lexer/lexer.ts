@@ -62,6 +62,8 @@ export class Lexer{
             '=': TokenTypes.Operator,
             '(': TokenTypes.OpenParen,
             ')': TokenTypes.CloseParen,
+            '{': TokenTypes.OpenBrace,
+            '}': TokenTypes.CloseBrace,
             ';': TokenTypes.Separator,
         };
         if (this.currentChar in singleCharTokens) {
