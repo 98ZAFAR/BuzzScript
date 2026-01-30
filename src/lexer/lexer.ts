@@ -15,6 +15,13 @@ export class Lexer{
         this.currentChar = this.input.charAt(this.position) || null;
     }
 
+    public peek(): string | null {
+        const nextPos = this.position + 1;
+        if (nextPos >= this.input.length) {
+            return null;
+        }
+        return this.input.charAt(nextPos);
+    }
     private advance(): void {
         this.position++;
         this.currentChar = this.input.charAt(this.position) || null;
@@ -37,23 +44,30 @@ export class Lexer{
     public getNextToken(): Token {
         this.skipWhitespace();
         if (this.currentChar === null) {
-            return { type: TokenTypes[TokenTypes.EOF], value: '' };
+            return { type: TokenTypes.EOF, lexeme: '' };
         }
         if (/[a-zA-Z_]/.test(this.currentChar)) {
             const identifier = this.readWhile(char => /[a-zA-Z0-9_]/.test(char));
             const type = this.keywords.has(identifier) ? TokenTypes.Keyword : TokenTypes.Identifier;
-            return { type: TokenTypes[type], value: identifier };
+            return { type: type, lexeme: identifier };
         }
         if (/\d/.test(this.currentChar)) {
             const number = this.readWhile(char => /\d/.test(char));
-            return { type: TokenTypes[TokenTypes.NumberLiteral], value: number };
+            return { type: TokenTypes.NumberLiteral, lexeme: number };
         }
         if (this.currentChar === '"') {
             this.advance();
             const str = this.readWhile(char => char !== '"');
             this.advance();
-            return { type: TokenTypes[TokenTypes.StringLiteral], value: str };
+            return { type: TokenTypes.StringLiteral, lexeme: str };
         }
+        if(this.currentChar === "'"){
+            this.advance();
+            const str = this.readWhile(char => char !== "'");
+            this.advance();
+            return { type: TokenTypes.StringLiteral, lexeme: str };
+        }
+
         const singleCharTokens: { [key: string]: TokenTypes } = {
             '+': TokenTypes.Operator,
             '-': TokenTypes.Operator,
@@ -69,7 +83,7 @@ export class Lexer{
         if (this.currentChar in singleCharTokens) {
             const char = this.currentChar;
             this.advance();
-            return { type: TokenTypes[singleCharTokens[char] || TokenTypes.StringLiteral], value: char };
+            return { type: singleCharTokens[char] || TokenTypes.StringLiteral, lexeme: char };
         }
         throw new Error(`Unexpected character: ${this.currentChar}`);
     }

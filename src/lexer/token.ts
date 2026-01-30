@@ -1,8 +1,3 @@
-export interface Token {
-    type: string;
-    value: string;
-}
-
 export enum TokenTypes{
     Keyword,
     Identifier,
@@ -16,4 +11,9 @@ export enum TokenTypes{
     CloseBrace,
     Comment,
     EOF
+}
+
+export interface Token {
+    type: TokenTypes;
+    lexeme: string;
 }
