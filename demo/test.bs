@@ -1,0 +1,9 @@
+say var1 = 10;
+say var2 = 35.56;
+
+// This is just a comment
+
+a2 > a1
+    say newVar = 10.;
+say sum = "Hello this is me"
+var1+var2

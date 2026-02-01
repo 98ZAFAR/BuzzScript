@@ -1,15 +1,13 @@
 import { Lexer } from "./lexer/lexer.js";
+import * as fs from "fs";
+import { TokenTypes } from "./lexer/token.js";
 
-const input = `say xYz12  =   'tsting';
-               define greet() {
-                   display("Hello, World!");
-               }
-               
-               say a = 42 + 60;`;
+const input = fs.readFileSync('demo/test.bs', "utf-8");
+
 
 const LexerInstance = new Lexer(input);
 let token;
 do {
     token = LexerInstance.getNextToken();
     console.log(token);
-} while (LexerInstance.peek() !== null);
+} while (token.type !== TokenTypes.EOF);

@@ -9,11 +9,13 @@ export enum TokenTypes{
     CloseParen,
     OpenBrace,
     CloseBrace,
-    Comment,
+    OpenBracket,
+    CloseBracket,
     EOF
 }
 
 export interface Token {
     type: TokenTypes;
     lexeme: string;
+    location: { line: number; startColumn: number; endColumn?: number;};
 }
