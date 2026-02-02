@@ -1,10 +1,10 @@
 export enum TokenTypes{
     Keyword,
     Identifier,
-    NumberLiteral,
+    Number,
     Operator,
     Separator,
-    StringLiteral,
+    String,
     OpenParen,
     CloseParen,
     OpenBrace,

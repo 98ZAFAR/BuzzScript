@@ -1,9 +1,5 @@
-say var1 = 10;
-say var2 = 35.56;
+say first_name_2025 = "Dinesh";
+say second_name_2025 = "Sharma";
 
-// This is just a comment
-
-a2 > a1
-    say newVar = 10.;
-say sum = "Hello this is me"
-var1+var2
+say newVar;
+newVar = 56.67;

@@ -6,8 +6,15 @@ const input = fs.readFileSync('demo/test.bs', "utf-8");
 
 
 const LexerInstance = new Lexer(input);
+let Tokens = [];
 let token;
 do {
     token = LexerInstance.getNextToken();
-    console.log(token);
+    Tokens.push(token);
 } while (token.type !== TokenTypes.EOF);
+
+import { Parser } from "./parser/parser.js";
+
+const ParserInstance = new Parser(Tokens);
+const AST = ParserInstance.parse();
+console.log(JSON.stringify(AST, null, 2));

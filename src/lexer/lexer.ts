@@ -1,4 +1,4 @@
-import { lexerError } from "../error/handler.js";
+import { lexerError } from "../error/lexerError.js";
 import { TokenTypes } from "./token.js";
 import type { Token } from "./token.js";
 
@@ -127,17 +127,17 @@ export class Lexer{
                 number += this.readWhile(char => /\d/.test(char));
             }
 
-            return { type: TokenTypes.NumberLiteral, lexeme: number, location: { line: this.line, startColumn: startColumn, endColumn: this.column } };
+            return { type: TokenTypes.Number, lexeme: number, location: { line: this.line, startColumn: startColumn, endColumn: this.column } };
         }
         if (this.currentChar === '"') {
             const startColumn = this.column;
             const str = this.readString('"');
-            return { type: TokenTypes.StringLiteral, lexeme: str, location: { line: this.line, startColumn: startColumn, endColumn: this.column } };
+            return { type: TokenTypes.String, lexeme: str, location: { line: this.line, startColumn: startColumn, endColumn: this.column } };
         }
         if (this.currentChar === "'") {
             const startColumn = this.column;
             const str = this.readString("'");
-            return { type: TokenTypes.StringLiteral, lexeme: str, location: { line: this.line, startColumn: startColumn, endColumn: this.column } };
+            return { type: TokenTypes.String, lexeme: str, location: { line: this.line, startColumn: startColumn, endColumn: this.column } };
         }
 
         const singleCharTokens: { [key: string]: TokenTypes } = {
