@@ -1,5 +1,7 @@
 say first_name_2025 = "Dinesh";
 say second_name_2025 = "Sharma";
 
-say newVar;
-newVar = 56.67;
+say newVar     =     90;
+newvar = "hello";
+
+say house;
